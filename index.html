@@ -3,6 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Disable the browser's saved scroll position before it restores the page.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    function resetInvitationScroll() {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+    resetInvitationScroll();
+    window.addEventListener('pageshow', resetInvitationScroll);
+  </script>
   <meta name="theme-color" content="#f9f6f1">
   <meta name="referrer" content="no-referrer">
   <title>Keily &amp; Nathan | Lee + Valdez</title>
@@ -64,9 +73,10 @@
     .story-layout .card { width: 100%; }
     .story-layout .card .story-copy { font-size: 19px; line-height: 1.5; text-align: left; }
     .story-gallery { width: min(100%, 850px); margin: 50px auto 0; padding: 12px 12px 20px; background: #fffdf8; border: 1px solid rgba(173,97,75,.19); box-shadow: 0 18px 48px rgba(77,61,51,.13); }
-    .slideshow-stage { position: relative; aspect-ratio: 3 / 2; min-height: 320px; overflow: hidden; background: #ece8e3; }
-    .slideshow-stage figure { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .85s ease, visibility 0s linear .85s; }
-    .slideshow-stage figure.is-active { opacity: 1; visibility: visible; transition: opacity .85s ease; }
+    .slideshow-stage { position: relative; display: flex; aspect-ratio: 3 / 2; min-height: 320px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; background: #ece8e3; }
+    .slideshow-stage::-webkit-scrollbar { display: none; }
+    .slideshow-stage:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+    .slideshow-stage figure { position: relative; flex: 0 0 100%; min-width: 0; height: 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
     .slideshow-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .slideshow-stage figcaption { position: absolute; inset: auto 0 0; padding: 35px 12px 15px; background: linear-gradient(transparent,rgba(25,29,31,.68)); color: #fff; font-size: clamp(19px, 3vw, 26px); font-style: italic; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
     .slideshow-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 17px; }
@@ -192,7 +202,7 @@
     .seal-letter { position: absolute; z-index: 7; top: 12%; left: 10%; width: 80%; height: 76%; padding-top: 22%; background: #fffdf7; border: 1px solid #d3c2b8; color: var(--clay); font-size: clamp(20px,3vw,32px); box-shadow: 0 2px 9px rgba(68,56,50,.16); opacity: 0; transform: translateY(8%) scale(.96); transition: opacity .35s ease .12s, transform .85s ease .05s; }
     .seal-letter small { display: block; margin-top: 8px; font-size: 15px; text-transform: uppercase; letter-spacing: .14em; }
     .seal-closed { position: absolute; inset: 0; z-index: 5; background: url('images/envelope.png') center / 125% auto no-repeat; }
-    .envelope-monogram { position: absolute; z-index: 6; left: 50%; top: 50%; width: 21%; height: 27%; object-fit: contain; transform: translate(-50%,-50%); }
+    .envelope-monogram { position: absolute; z-index: 6; left: 50%; top: 50%; width: 25%; height: 32%; object-fit: contain; transform: translate(-50%,-50%); }
     .envelope-button.is-opening .seal-letter { opacity: 1; transform: translateY(-23%) scale(1); }
     .tap-label { display: block; margin-top: 22px; color: var(--clay); font-size: 23px; }
     .rsvp-form { max-width: 520px; margin: 18px auto 0; text-align: left; }
@@ -260,8 +270,8 @@
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } .heart-ring svg { animation: none; } .scroll-reveal { opacity: 1; transform: none; } }
   </style>
 </head>
-<body>
-  <div class="invitation-cover" id="invitationCover" role="dialog" aria-modal="true" aria-labelledby="coverTitle" hidden>
+<body class="invitation-closed">
+  <div class="invitation-cover" id="invitationCover" role="dialog" aria-modal="true" aria-labelledby="coverTitle">
     <div class="cover-content">
       <div class="cover-languages" role="group" aria-label="Choose language">
         <button type="button" data-lang="en" aria-pressed="true">English</button>
@@ -342,7 +352,7 @@
         <audio id="proposalSong" preload="none"><source src="images/hermoso-carino.mp3" type="audio/mpeg"></audio>
       </div>
       <div class="story-gallery" id="storySlideshow" role="region" aria-roledescription="carousel" aria-label="Photos from our story">
-        <div class="slideshow-stage">
+        <div class="slideshow-stage" tabindex="0" aria-label="Photo carousel">
         <figure class="is-active" aria-hidden="false"><img src="images/garden.jpg" alt="Keily and Nathan smiling beside a garden waterfall" loading="lazy" decoding="async"><figcaption data-key="galleryGarden">Little adventures</figcaption></figure>
         <figure aria-hidden="true"><img src="images/anniversary.jpg" alt="A close selfie of Keily and Nathan" loading="lazy" decoding="async"><figcaption data-key="galleryAnniversary">The two of us</figcaption></figure>
         <figure aria-hidden="true"><img src="images/christmas.jpg" alt="Keily and Nathan beside a lit Christmas tree" loading="lazy" decoding="async"><figcaption data-key="galleryChristmas">Holiday lights</figcaption></figure>
@@ -698,7 +708,8 @@
     const cover = document.getElementById('invitationCover');
     cover.hidden = false;
     document.body.classList.add('invitation-closed');
-    document.getElementById('openInvitation').focus();
+    resetInvitationScroll();
+    document.getElementById('openInvitation').focus({ preventScroll: true });
     document.getElementById('openInvitation').addEventListener('click', () => {
       if (!envelopeFlipped) {
         envelopeFlipped = true;
@@ -709,9 +720,11 @@
         return;
       }
       if (!flipReady || cover.classList.contains('is-opening')) return;
+      resetInvitationScroll();
       document.getElementById('openInvitation').classList.add('is-opening');
       cover.classList.add('is-opening');
       const finish = () => {
+        resetInvitationScroll();
         cover.hidden = true;
         document.body.classList.remove('invitation-closed');
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -724,25 +737,29 @@
       else window.setTimeout(finish, 1700);
     });
     const slideshow = document.getElementById('storySlideshow');
-    const slides = [...slideshow.querySelectorAll('.slideshow-stage figure')];
+    const slideViewport = slideshow.querySelector('.slideshow-stage');
+    const slides = [...slideViewport.querySelectorAll('figure')];
     const slidePauseButton = document.getElementById('slidePause');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let slideIndex = 0;
     let slideVisible = false;
     let slideHovered = false;
+    let slideFocused = false;
+    let slideScrollTimer = null;
     let slidePaused = reducedMotion.matches;
     let slideTimer = null;
     function updateSlideshowUI() {
       const words = translations[document.documentElement.lang];
       slideshow.setAttribute('aria-label', words.slideRegion);
+      slideViewport.setAttribute('aria-label', words.slideRegion);
+      slideViewport.setAttribute('aria-live', slidePaused ? 'polite' : 'off');
       document.getElementById('slideCount').textContent = `${slideIndex + 1} / ${slides.length}`;
       document.getElementById('slidePrevious').setAttribute('aria-label', words.slidePrevious);
       document.getElementById('slideNext').setAttribute('aria-label', words.slideNext);
       slidePauseButton.textContent = slidePaused ? words.slidePlay : words.slidePause;
       slidePauseButton.setAttribute('aria-label', slidePaused ? words.slidePlayLabel : words.slidePauseLabel);
     }
-    function showSlide(index) {
-      slideIndex = (index + slides.length) % slides.length;
+    function syncSlideState() {
       slides.forEach((slide, position) => {
         const active = position === slideIndex;
         slide.classList.toggle('is-active', active);
@@ -752,10 +769,40 @@
       slides[(slideIndex + 1) % slides.length].querySelector('img').loading = 'eager';
       updateSlideshowUI();
     }
+    function showSlide(index, animate = true) {
+      const wraps = index < 0 || index >= slides.length;
+      slideIndex = (index + slides.length) % slides.length;
+      slideViewport.scrollTo({ left: slideIndex * slideViewport.clientWidth,
+        behavior: animate && !wraps && !reducedMotion.matches ? 'smooth' : 'instant' });
+      syncSlideState();
+    }
+    // Native horizontal scrolling supports swipes and trackpads.
+    slideViewport.addEventListener('scroll', () => {
+      if (slideTimer) window.clearInterval(slideTimer);
+      slideTimer = null;
+      window.clearTimeout(slideScrollTimer);
+      slideScrollTimer = window.setTimeout(() => {
+        slideIndex = Math.max(0, Math.min(slides.length - 1,
+          Math.round(slideViewport.scrollLeft / (slideViewport.clientWidth || 1))));
+        syncSlideState();
+        refreshSlideshow();
+      }, 160);
+    }, { passive: true });
+    slideViewport.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? slides.length - 1
+        : slideIndex + (event.key === 'ArrowRight' ? 1 : -1);
+      showSlide(next);
+      refreshSlideshow();
+    });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => showSlide(slideIndex, false)).observe(slideViewport);
+    } else { window.addEventListener('resize', () => showSlide(slideIndex, false)); }
     function refreshSlideshow() {
       if (slideTimer) window.clearInterval(slideTimer);
       slideTimer = null;
-      if (slideVisible && !document.hidden && !slidePaused && !slideHovered && !document.body.classList.contains('invitation-closed')) {
+      if (slideVisible && !document.hidden && !slidePaused && !slideHovered && !slideFocused && !document.body.classList.contains('invitation-closed')) {
         slideTimer = window.setInterval(() => showSlide(slideIndex + 1), 4800);
       }
     }
@@ -764,6 +811,10 @@
     slidePauseButton.addEventListener('click', () => { slidePaused = !slidePaused; updateSlideshowUI(); refreshSlideshow(); });
     slideshow.addEventListener('mouseenter', () => { slideHovered = true; refreshSlideshow(); });
     slideshow.addEventListener('mouseleave', () => { slideHovered = false; refreshSlideshow(); });
+    slideshow.addEventListener('focusin', () => { slideFocused = true; refreshSlideshow(); });
+    slideshow.addEventListener('focusout', event => {
+      if (!slideshow.contains(event.relatedTarget)) { slideFocused = false; refreshSlideshow(); }
+    });
     document.addEventListener('visibilitychange', refreshSlideshow);
     reducedMotion.addEventListener('change', event => { if (event.matches) slidePaused = true; updateSlideshowUI(); refreshSlideshow(); });
     if ('IntersectionObserver' in window) {
