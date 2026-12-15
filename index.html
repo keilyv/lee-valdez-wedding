@@ -305,7 +305,7 @@
       <h2 class="cover-title" id="coverTitle" data-key="coverTitle">You're invited</h2>
       <button class="envelope-button" id="openInvitation" type="button" aria-label="Tap to flip your invitation">
         <span class="envelope" aria-hidden="true">
-          <span class="envelope-face envelope-address"><span class="envelope-recipient" id="coverRecipient"><span class="envelope-recipient-name" id="coverRecipientName">Our guest</span></span></span>
+          <span class="envelope-face envelope-address"><span class="envelope-recipient" id="coverRecipient"><span class="envelope-recipient-name" id="coverRecipientName" hidden></span></span></span>
           <span class="envelope-face envelope-seal-side">
             <span class="seal-letter"><span data-key="nameKeily">Keily</span><span data-key="coupleJoin"> &amp; </span><span data-key="nameNathan">Nathan</span><small data-key="letterText">A celebration of love</small></span>
             <span class="seal-closed"></span>
@@ -699,6 +699,14 @@
       const recipient = loadedInvite && !envelopeFlipped ? `${translations[document.documentElement.lang].recipientLabel} ${loadedInvite.household_name}. ` : '';
       document.getElementById('openInvitation').setAttribute('aria-label', recipient + prompt);
     }
+    function updateEnvelopeRecipient() {
+      const recipientName = document.getElementById('coverRecipientName');
+      // A private link stays blank until its own household has been verified.
+      const name = loadedInvite ? loadedInvite.household_name
+        : inviteToken ? '' : translations[document.documentElement.lang].guestFallback;
+      recipientName.textContent = name;
+      recipientName.hidden = !name;
+    }
     function setLanguage(lang) {
       if (!translations[lang]) lang = 'en';
       document.documentElement.lang = lang;
@@ -706,7 +714,7 @@
       document.querySelectorAll('[data-key]').forEach(el => { el.textContent = translations[lang][el.dataset.key]; });
       document.querySelectorAll('[data-guest-number]').forEach(label => { label.textContent = translations[lang].nameItemLabel.replace('{number}', label.dataset.guestNumber); });
       document.querySelectorAll('[data-lang]').forEach(button => { button.setAttribute('aria-pressed', String(button.dataset.lang === lang)); });
-      document.getElementById('coverRecipientName').textContent = loadedInvite ? loadedInvite.household_name : translations[lang].guestFallback;
+      updateEnvelopeRecipient();
       updateEnvelopePrompt();
       try { localStorage.setItem('weddingLanguage', lang); } catch (_) {}
       if (loadedInvite) {
@@ -1009,7 +1017,7 @@
       statusLine.textContent = translations[document.documentElement.lang].loading;
       send('/invite', { token: inviteToken }).then(invite => {
         loadedInvite = invite;
-        document.getElementById('coverRecipientName').textContent = invite.household_name;
+        updateEnvelopeRecipient();
         document.getElementById('coverRecipient').hidden = false;
         updateEnvelopePrompt();
         for (let i = 1; i <= invite.max_guests; i++) countSelect.add(new Option(String(i), String(i)));
