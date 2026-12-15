@@ -77,11 +77,15 @@
     .slideshow-stage::-webkit-scrollbar { display: none; }
     .slideshow-stage:focus-visible { outline: 2px solid var(--clay); outline-offset: -2px; }
     .slideshow-stage figure { position: relative; flex: 0 0 100%; min-width: 0; margin: 0; padding: 10px 10px 0; background: #fffdf8; box-shadow: 0 12px 24px rgba(77,61,51,.17); scroll-snap-align: center; scroll-snap-stop: always; transform: rotate(2deg) scale(.95); opacity: .8; transition: transform .5s ease, opacity .5s ease; }
+    .slideshow-stage figure[data-loop-copy] { transition: none; }
     .slideshow-stage figure:nth-child(even) { transform: rotate(-2deg) scale(.95); }
     .slideshow-stage figure.is-active { transform: rotate(0) scale(1); opacity: 1; }
     .polaroid-photo { display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; overflow: hidden; background: var(--sand); cursor: zoom-in; }
     .polaroid-photo:focus-visible { outline: 3px solid var(--clay); outline-offset: -3px; }
     .slideshow-stage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--photo-position, center); }
+    .polaroid-photo.selfie-wide { position: relative; isolation: isolate; }
+    .polaroid-photo.selfie-wide::before { content: ''; position: absolute; inset: -30px; z-index: -1; background-image: var(--selfie-background); background-size: cover; background-position: center; filter: blur(24px) brightness(.85); opacity: .65; pointer-events: none; }
+    .slideshow-stage .selfie-wide img { object-fit: contain; object-position: center; transform: scale(1.08); }
     .slideshow-stage figcaption { display: grid; place-items: center; min-height: 68px; padding: 12px 5px 16px; color: var(--clay); font-size: clamp(19px, 2.5vw, 25px); line-height: 1.2; font-style: italic; text-align: center; }
     .photo-lightbox { width: min(96vw, 1100px); max-width: none; max-height: 94dvh; padding: 44px 18px 18px; border: 0; background: #fffdf8; color: var(--ink); box-shadow: 0 20px 80px #0005; }
     .photo-lightbox::backdrop { background: rgba(30,36,40,.84); }
@@ -372,12 +376,12 @@
         <figure class="is-active" aria-hidden="false"><button type="button" class="polaroid-photo"><img src="images/garden.jpg" alt="Keily and Nathan smiling beside a garden waterfall" loading="lazy" decoding="async"></button><figcaption data-key="galleryGarden">Little adventures</figcaption></figure>
         <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/anniversary.jpg" alt="A close selfie of Keily and Nathan" loading="lazy" decoding="async"></button><figcaption data-key="galleryAnniversary">The two of us</figcaption></figure>
         <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/christmas.jpg" alt="Keily and Nathan beside a lit Christmas tree" loading="lazy" decoding="async"></button><figcaption data-key="galleryChristmas">Holiday lights</figcaption></figure>
-        <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/car.jpg" alt="Keily and Nathan smiling together in a car" loading="lazy" decoding="async"></button><figcaption data-key="galleryCar">Everyday moments</figcaption></figure>
+        <figure aria-hidden="true"><button type="button" class="polaroid-photo selfie-wide" style="--selfie-background: url('images/car.jpg')"><img src="images/car.jpg" alt="Keily and Nathan smiling together in a car" loading="lazy" decoding="async"></button><figcaption data-key="galleryCar">Everyday moments</figcaption></figure>
         <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/birthday.jpg" alt="Keily and Nathan making playful faces in a photo booth" loading="lazy" decoding="async"></button><figcaption data-key="galleryBirthday">A little silliness</figcaption></figure>
-        <figure aria-hidden="true" class="story-landscape"><button type="button" class="polaroid-photo"><img src="images/club.jpg" alt="Keily and Nathan together on a night out" loading="lazy" decoding="async"></button><figcaption data-key="galleryClub">Nights out together</figcaption></figure>
+        <figure aria-hidden="true" class="story-landscape"><button type="button" class="polaroid-photo selfie-wide" style="--selfie-background: url('images/club.jpg')"><img src="images/club.jpg" alt="Keily and Nathan together on a night out" loading="lazy" decoding="async"></button><figcaption data-key="galleryClub">Nights out together</figcaption></figure>
         <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/comedy.jpg" alt="Nathan outside a comedy club" loading="lazy" decoding="async"></button><figcaption data-key="galleryComedy">A night of laughter</figcaption></figure>
         <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/ed_sheeran.jpg" alt="Keily and Nathan at a concert" loading="lazy" decoding="async"></button><figcaption data-key="galleryConcert">Music and memories</figcaption></figure>
-        <figure aria-hidden="true" class="story-landscape"><button type="button" class="polaroid-photo"><img src="images/enchant.jpg" alt="Keily and Nathan smiling beside festive lights" loading="lazy" decoding="async"></button><figcaption data-key="galleryEnchant">Under the lights</figcaption></figure>
+        <figure aria-hidden="true" class="story-landscape"><button type="button" class="polaroid-photo selfie-wide" style="--selfie-background: url('images/enchant.jpg')"><img src="images/enchant.jpg" alt="Keily and Nathan smiling beside festive lights" loading="lazy" decoding="async"></button><figcaption data-key="galleryEnchant">Under the lights</figcaption></figure>
         <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/grandma_birthday.png" alt="Keily and Nathan dancing together at a family celebration" loading="lazy" decoding="async"></button><figcaption data-key="galleryGrandma">Family celebrations</figcaption></figure>
         <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/hurricane.jpg" alt="Keily and Nathan enjoying a sunny day together" loading="lazy" decoding="async"></button><figcaption data-key="galleryHurricane">Sunny days together</figcaption></figure>
         <figure aria-hidden="true" class="story-landscape"><button type="button" class="polaroid-photo"><img src="images/kanye.jpg" alt="A selfie of Keily and Nathan together" loading="lazy" decoding="async"></button><figcaption data-key="galleryKanye">Just us</figcaption></figure>
@@ -758,6 +762,7 @@
         document.body.classList.remove('invitation-closed');
         window.scrollTo({ top: 0, behavior: 'instant' });
         initializeScrollReveals();
+        refreshSlideshow();
         const hero = document.getElementById('top');
         hero.tabIndex = -1;
         hero.focus({ preventScroll: true });
@@ -768,14 +773,27 @@
     const slideshow = document.getElementById('storySlideshow');
     const slideViewport = slideshow.querySelector('.slideshow-stage');
     const slides = [...slideViewport.querySelectorAll('figure')];
+    // Two copies on each side keep both neighbors visible during a wrap.
+    const loopPadding = 2;
+    const beforeFirst = slides.slice(-loopPadding).map(card => card.cloneNode(true));
+    const afterLast = slides.slice(0, loopPadding).map(card => card.cloneNode(true));
+    [...beforeFirst, ...afterLast].forEach(card => {
+      card.dataset.loopCopy = 'true';
+      card.setAttribute('aria-hidden', 'true');
+      card.querySelector('button').tabIndex = -1;
+      card.querySelector('img').loading = 'eager';
+    });
+    slideViewport.prepend(...beforeFirst);
+    slideViewport.append(...afterLast);
+    const carouselCards = [...beforeFirst, ...slides, ...afterLast];
+    const logicalIndex = physical => (physical - loopPadding + slides.length) % slides.length;
+    let physicalIndex = loopPadding;
     const slidePauseButton = document.getElementById('slidePause');
     const photoLightbox = document.getElementById('photoLightbox');
     let lightboxOpener = null;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let slideIndex = 0;
     let slideVisible = false;
-    let slideHovered = false;
-    let slideFocused = false;
     let slideScrollTimer = null;
     let slidePaused = reducedMotion.matches;
     let slideTimer = null;
@@ -784,7 +802,7 @@
       slideshow.setAttribute('aria-label', words.slideRegion);
       slideViewport.setAttribute('aria-label', words.slideRegion);
       slideViewport.setAttribute('aria-live', slidePaused ? 'polite' : 'off');
-      slides.forEach(slide => slide.querySelector('button').setAttribute('aria-label',
+      carouselCards.forEach(slide => slide.querySelector('button').setAttribute('aria-label',
         words.photoOpen + ': ' + slide.querySelector('figcaption').textContent));
       photoLightbox.setAttribute('aria-label', words.photoFull);
       document.getElementById('lightboxClose').setAttribute('aria-label', words.photoClose);
@@ -798,22 +816,25 @@
       slidePauseButton.setAttribute('aria-label', slidePaused ? words.slidePlayLabel : words.slidePauseLabel);
     }
     function syncSlideState() {
-      slides.forEach((slide, position) => {
-        const active = position === slideIndex;
-        slide.classList.toggle('is-active', active);
-        slide.removeAttribute('aria-hidden');
+      carouselCards.forEach((slide, position) => {
+        slide.classList.toggle('is-active', logicalIndex(position) === slideIndex);
+        if (slide.dataset.loopCopy) slide.setAttribute('aria-hidden', 'true');
+        else slide.removeAttribute('aria-hidden');
+        if (Math.abs(position - physicalIndex) <= 1) slide.querySelector('img').loading = 'eager';
       });
-      slides[slideIndex].querySelector('img').loading = 'eager';
-      slides[(slideIndex + 1) % slides.length].querySelector('img').loading = 'eager';
       updateSlideshowUI();
     }
-    function showSlide(index, animate = true) {
-      const wraps = index < 0 || index >= slides.length;
-      slideIndex = (index + slides.length) % slides.length;
-      const card = slides[slideIndex];
+    function centerCard(index, animate) {
+      const card = carouselCards[index];
       const target = card.offsetLeft - (slideViewport.clientWidth - card.offsetWidth) / 2;
       slideViewport.scrollTo({ left: target,
-        behavior: animate && !wraps && !reducedMotion.matches ? 'smooth' : 'instant' });
+        behavior: animate && !reducedMotion.matches ? 'smooth' : 'instant' });
+    }
+    function showSlide(index, animate = true) {
+      // Adjacent copies let the last-to-first movement continue in the same direction.
+      physicalIndex = index < 0 ? loopPadding - 1 : index >= slides.length ? slides.length + loopPadding : index + loopPadding;
+      slideIndex = logicalIndex(physicalIndex);
+      centerCard(physicalIndex, animate);
       syncSlideState();
     }
     function updateLightboxPhoto() {
@@ -823,9 +844,9 @@
       full.alt = image.alt;
       document.getElementById('lightboxCaption').textContent = slides[slideIndex].querySelector('figcaption').textContent;
     }
-    slides.forEach((slide, index) => slide.querySelector('button').addEventListener('click', event => {
+    carouselCards.forEach((slide, index) => slide.querySelector('button').addEventListener('click', event => {
       lightboxOpener = event.currentTarget;
-      showSlide(index);
+      showSlide(logicalIndex(index));
       updateLightboxPhoto();
       photoLightbox.showModal();
       refreshSlideshow();
@@ -854,9 +875,14 @@
       window.clearTimeout(slideScrollTimer);
       slideScrollTimer = window.setTimeout(() => {
         const center = slideViewport.scrollLeft + slideViewport.clientWidth / 2;
-        slideIndex = slides.reduce((nearest, card, i) =>
+        physicalIndex = carouselCards.reduce((nearest, card, i) =>
           Math.abs(card.offsetLeft + card.offsetWidth / 2 - center) <
-          Math.abs(slides[nearest].offsetLeft + slides[nearest].offsetWidth / 2 - center) ? i : nearest, 0);
+          Math.abs(carouselCards[nearest].offsetLeft + carouselCards[nearest].offsetWidth / 2 - center) ? i : nearest, 0);
+        slideIndex = logicalIndex(physicalIndex);
+        if (physicalIndex < loopPadding || physicalIndex >= slides.length + loopPadding) {
+          physicalIndex = slideIndex + loopPadding;
+          centerCard(physicalIndex, false);
+        }
         syncSlideState();
         refreshSlideshow();
       }, 160);
@@ -875,23 +901,17 @@
     function refreshSlideshow() {
       if (slideTimer) window.clearInterval(slideTimer);
       slideTimer = null;
-      if (slideVisible && !document.hidden && !slidePaused && !slideHovered && !slideFocused && !photoLightbox.open && !document.body.classList.contains('invitation-closed')) {
+      if (slideVisible && !document.hidden && !slidePaused && !photoLightbox.open && !document.body.classList.contains('invitation-closed')) {
         slideTimer = window.setInterval(() => showSlide(slideIndex + 1), 4800);
       }
     }
     document.getElementById('slidePrevious').addEventListener('click', () => { showSlide(slideIndex - 1); refreshSlideshow(); });
     document.getElementById('slideNext').addEventListener('click', () => { showSlide(slideIndex + 1); refreshSlideshow(); });
     slidePauseButton.addEventListener('click', () => { slidePaused = !slidePaused; updateSlideshowUI(); refreshSlideshow(); });
-    slideshow.addEventListener('mouseenter', () => { slideHovered = true; refreshSlideshow(); });
-    slideshow.addEventListener('mouseleave', () => { slideHovered = false; refreshSlideshow(); });
-    slideshow.addEventListener('focusin', () => { slideFocused = true; refreshSlideshow(); });
-    slideshow.addEventListener('focusout', event => {
-      if (!slideshow.contains(event.relatedTarget)) { slideFocused = false; refreshSlideshow(); }
-    });
     document.addEventListener('visibilitychange', refreshSlideshow);
     reducedMotion.addEventListener('change', event => { if (event.matches) slidePaused = true; updateSlideshowUI(); refreshSlideshow(); });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => { slideVisible = entries[0].isIntersecting; refreshSlideshow(); }, { threshold: 0.25 }).observe(slideshow);
+      new IntersectionObserver(entries => { slideVisible = entries[0].isIntersecting; refreshSlideshow(); }, { threshold: 0.1 }).observe(slideViewport);
     } else { slideVisible = true; }
     slideshowReady = true;
     showSlide(0);
