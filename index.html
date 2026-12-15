@@ -65,20 +65,32 @@
     .photo-frame.family-photo { width: min(430px, 48vw); aspect-ratio: 1.5; transform: rotate(2deg); }
     .photo-frame.family-photo img { object-position: center; }
     .story-layout { width: min(100%, 1100px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); gap: clamp(18px, 4vw, 48px); align-items: center; }
-    .story-photos { width: 100%; max-width: 350px; margin: 0 auto; display: grid; gap: 28px; }
-    .story-photo { width: 92%; margin: 0 auto; border: 8px solid white; background: white; box-shadow: 0 18px 40px rgba(77,61,51,.14); transform: rotate(2deg); }
+    .story-photos { width: 100%; max-width: 350px; margin: 0 auto; display: grid; align-items: start; gap: 28px; }
+    .story-photo { align-self: start; height: fit-content; width: 92%; margin: 0 auto; border: 8px solid white; background: white; box-shadow: 0 18px 40px rgba(77,61,51,.14); transform: rotate(2deg); }
     .story-photo:nth-child(2) { transform: rotate(-3deg); justify-self: start; }
     .story-photo:nth-child(3) { transform: rotate(3deg); justify-self: end; }
     .story-photo img { display: block; width: 100%; height: auto; }
     .story-layout .card { width: 100%; }
     .story-layout .card .story-copy { font-size: 19px; line-height: 1.5; text-align: left; }
-    .story-gallery { width: min(100%, 850px); margin: 50px auto 0; padding: 12px 12px 20px; background: #fffdf8; border: 1px solid rgba(173,97,75,.19); box-shadow: 0 18px 48px rgba(77,61,51,.13); }
-    .slideshow-stage { position: relative; display: flex; aspect-ratio: 3 / 2; min-height: 320px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; background: #ece8e3; }
+    .story-gallery { width: min(100%, 1000px); margin: 42px auto 0; padding: 0 0 12px; }
+    .slideshow-stage { position: relative; display: flex; align-items: start; gap: 24px; padding: 26px max(calc((100% - 400px) / 2), 14%) 32px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
     .slideshow-stage::-webkit-scrollbar { display: none; }
-    .slideshow-stage:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
-    .slideshow-stage figure { position: relative; flex: 0 0 100%; min-width: 0; height: 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-    .slideshow-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .slideshow-stage figcaption { position: absolute; inset: auto 0 0; padding: 35px 12px 15px; background: linear-gradient(transparent,rgba(25,29,31,.68)); color: #fff; font-size: clamp(19px, 3vw, 26px); font-style: italic; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+    .slideshow-stage:focus-visible { outline: 2px solid var(--clay); outline-offset: -2px; }
+    .slideshow-stage figure { position: relative; flex: 0 0 100%; min-width: 0; margin: 0; padding: 10px 10px 0; background: #fffdf8; box-shadow: 0 12px 24px rgba(77,61,51,.17); scroll-snap-align: center; scroll-snap-stop: always; transform: rotate(2deg) scale(.95); opacity: .8; transition: transform .5s ease, opacity .5s ease; }
+    .slideshow-stage figure:nth-child(even) { transform: rotate(-2deg) scale(.95); }
+    .slideshow-stage figure.is-active { transform: rotate(0) scale(1); opacity: 1; }
+    .polaroid-photo { display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; overflow: hidden; background: var(--sand); cursor: zoom-in; }
+    .polaroid-photo:focus-visible { outline: 3px solid var(--clay); outline-offset: -3px; }
+    .slideshow-stage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--photo-position, center); }
+    .slideshow-stage figcaption { display: grid; place-items: center; min-height: 68px; padding: 12px 5px 16px; color: var(--clay); font-size: clamp(19px, 2.5vw, 25px); line-height: 1.2; font-style: italic; text-align: center; }
+    .photo-lightbox { width: min(96vw, 1100px); max-width: none; max-height: 94dvh; padding: 44px 18px 18px; border: 0; background: #fffdf8; color: var(--ink); box-shadow: 0 20px 80px #0005; }
+    .photo-lightbox::backdrop { background: rgba(30,36,40,.84); }
+    .photo-lightbox img { display: block; width: 100%; height: min(70dvh, 800px); object-fit: contain; }
+    .photo-lightbox p { text-align: center; font-style: italic; margin: 12px 0; }
+    .photo-lightbox button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: #fff; color: var(--clay); border-radius: 24px; cursor: pointer; }
+    .lightbox-close { position: absolute; right: 10px; top: 6px; font-size: 28px; }
+    .lightbox-controls { display: flex; justify-content: center; gap: 18px; }
+    .album-hint { margin: 4px 12px 12px; font-size: 16px; color: var(--clay); font-style: italic; }
     .slideshow-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 17px; }
     .slideshow-controls button { min-width: 44px; min-height: 44px; padding: 5px 12px; color: var(--clay); background: #fff; border: 1px solid rgba(173,97,75,.5); border-radius: 50%; cursor: pointer; font-size: 20px; }
     .slideshow-controls button:hover, .slideshow-controls button:focus-visible { color: #fff; background: var(--clay); }
@@ -202,7 +214,7 @@
     .seal-letter { position: absolute; z-index: 7; top: 12%; left: 10%; width: 80%; height: 76%; padding-top: 22%; background: #fffdf7; border: 1px solid #d3c2b8; color: var(--clay); font-size: clamp(20px,3vw,32px); box-shadow: 0 2px 9px rgba(68,56,50,.16); opacity: 0; transform: translateY(8%) scale(.96); transition: opacity .35s ease .12s, transform .85s ease .05s; }
     .seal-letter small { display: block; margin-top: 8px; font-size: 15px; text-transform: uppercase; letter-spacing: .14em; }
     .seal-closed { position: absolute; inset: 0; z-index: 5; background: url('images/envelope.png') center / 125% auto no-repeat; }
-    .envelope-monogram { position: absolute; z-index: 6; left: 50%; top: 50%; width: 25%; height: 32%; object-fit: contain; transform: translate(-50%,-50%); }
+    .envelope-monogram { position: absolute; z-index: 6; left: 50%; top: 50%; width: 28%; height: 36%; object-fit: contain; transform: translate(-50%,-50%); }
     .envelope-button.is-opening .seal-letter { opacity: 1; transform: translateY(-23%) scale(1); }
     .tap-label { display: block; margin-top: 22px; color: var(--clay); font-size: 23px; }
     .rsvp-form { max-width: 520px; margin: 18px auto 0; text-align: left; }
@@ -228,11 +240,15 @@
       .languages button { font-size: 15px; padding: 4px 6px; }
       main section { padding: 72px 22px; }
       .detail-grid, .story-layout { grid-template-columns: 1fr; }
-      .story-photos { max-width: 420px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 auto 24px; }
-      .story-photo { width: 100%; border-width: 5px; }
-      .story-photo:nth-child(3) { grid-column: 1 / -1; width: min(65%, 210px); justify-self: center; }
-      .story-gallery { padding: 6px 6px 14px; margin-top: 36px; }
-      .slideshow-stage { aspect-ratio: 4 / 5; min-height: 0; }
+      .story-photos { max-width: 340px; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 24px; margin: 0 auto 24px; }
+      .story-photo { width: 94%; border-width: 6px; transform: rotate(1deg); }
+      .story-photo:nth-child(2) { width: 100%; justify-self: center; transform: rotate(-1deg); }
+      .story-photo:nth-child(3) { width: 94%; justify-self: center; transform: rotate(1deg); }
+      .story-photo img { width: 100%; height: auto; object-fit: contain; }
+      .story-gallery { padding: 0 0 12px; margin-top: 30px; }
+      .slideshow-stage { gap: 16px; padding-top: 20px; padding-bottom: 26px; }
+      .slideshow-stage figure { padding: 8px 8px 0; }
+      .slideshow-stage figcaption { min-height: 64px; }
       .slideshow-controls { gap: 9px; }
       .slideshow-count { min-width: 55px; }
       .hero { padding: 26px 14px; min-height: 78vh; }
@@ -353,25 +369,26 @@
       </div>
       <div class="story-gallery" id="storySlideshow" role="region" aria-roledescription="carousel" aria-label="Photos from our story">
         <div class="slideshow-stage" tabindex="0" aria-label="Photo carousel">
-        <figure class="is-active" aria-hidden="false"><img src="images/garden.jpg" alt="Keily and Nathan smiling beside a garden waterfall" loading="lazy" decoding="async"><figcaption data-key="galleryGarden">Little adventures</figcaption></figure>
-        <figure aria-hidden="true"><img src="images/anniversary.jpg" alt="A close selfie of Keily and Nathan" loading="lazy" decoding="async"><figcaption data-key="galleryAnniversary">The two of us</figcaption></figure>
-        <figure aria-hidden="true"><img src="images/christmas.jpg" alt="Keily and Nathan beside a lit Christmas tree" loading="lazy" decoding="async"><figcaption data-key="galleryChristmas">Holiday lights</figcaption></figure>
-        <figure aria-hidden="true"><img src="images/car.jpg" alt="Keily and Nathan smiling together in a car" loading="lazy" decoding="async"><figcaption data-key="galleryCar">Everyday moments</figcaption></figure>
-        <figure aria-hidden="true"><img src="images/birthday.jpg" alt="Keily and Nathan making playful faces in a photo booth" loading="lazy" decoding="async"><figcaption data-key="galleryBirthday">A little silliness</figcaption></figure>
-        <figure aria-hidden="true" class="story-landscape"><img src="images/club.jpg" alt="Keily and Nathan together on a night out" loading="lazy" decoding="async"><figcaption data-key="galleryClub">Nights out together</figcaption></figure>
-        <figure aria-hidden="true"><img src="images/comedy.jpg" alt="Nathan outside a comedy club" loading="lazy" decoding="async"><figcaption data-key="galleryComedy">A night of laughter</figcaption></figure>
-        <figure aria-hidden="true"><img src="images/ed_sheeran.jpg" alt="Keily and Nathan at a concert" loading="lazy" decoding="async"><figcaption data-key="galleryConcert">Music and memories</figcaption></figure>
-        <figure aria-hidden="true" class="story-landscape"><img src="images/enchant.jpg" alt="Keily and Nathan smiling beside festive lights" loading="lazy" decoding="async"><figcaption data-key="galleryEnchant">Under the lights</figcaption></figure>
-        <figure aria-hidden="true"><img src="images/grandma_birthday.png" alt="Keily and Nathan dancing together at a family celebration" loading="lazy" decoding="async"><figcaption data-key="galleryGrandma">Family celebrations</figcaption></figure>
-        <figure aria-hidden="true"><img src="images/hurricane.jpg" alt="Keily and Nathan enjoying a sunny day together" loading="lazy" decoding="async"><figcaption data-key="galleryHurricane">Sunny days together</figcaption></figure>
-        <figure aria-hidden="true" class="story-landscape"><img src="images/kanye.jpg" alt="A selfie of Keily and Nathan together" loading="lazy" decoding="async"><figcaption data-key="galleryKanye">Just us</figcaption></figure>
-        <figure aria-hidden="true"><img src="images/kathy_birthday.jpg" alt="Keily and Nathan dressed up at a celebration" loading="lazy" decoding="async"><figcaption data-key="galleryKathy">More reasons to celebrate</figcaption></figure>
-        <figure aria-hidden="true" class="story-landscape"><img src="images/lake.jpg" alt="Keily and Nathan with family on a boat" loading="lazy" decoding="async"><figcaption data-key="galleryLake">Days with family</figcaption></figure>
-        <figure aria-hidden="true" class="story-landscape"><img src="images/mom_university.jpg" alt="Keily and Nathan with Keily’s mother at a celebration" loading="lazy" decoding="async"><figcaption data-key="galleryMom">Together with family</figcaption></figure>
-        <figure aria-hidden="true" class="story-landscape"><img src="images/neighborhood.jpg" alt="Nathan in front of a brightly lit concert venue" loading="lazy" decoding="async"><figcaption data-key="galleryNeighborhood">A night to remember</figcaption></figure>
-        <figure aria-hidden="true"><img src="images/escape_room.jpg" alt="Keily and Nathan together after an escape room adventure" loading="lazy" decoding="async"><figcaption data-key="galleryEscapeRoom">Escape room memories together</figcaption></figure>
-        <figure aria-hidden="true" class="story-landscape"><img src="images/snowboarding.jpg" alt="Keily and Nathan smiling together on the snowy slopes" loading="lazy" decoding="async"><figcaption data-key="gallerySnowboarding">Snowboarding vibes ✨️</figcaption></figure>
+        <figure class="is-active" aria-hidden="false"><button type="button" class="polaroid-photo"><img src="images/garden.jpg" alt="Keily and Nathan smiling beside a garden waterfall" loading="lazy" decoding="async"></button><figcaption data-key="galleryGarden">Little adventures</figcaption></figure>
+        <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/anniversary.jpg" alt="A close selfie of Keily and Nathan" loading="lazy" decoding="async"></button><figcaption data-key="galleryAnniversary">The two of us</figcaption></figure>
+        <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/christmas.jpg" alt="Keily and Nathan beside a lit Christmas tree" loading="lazy" decoding="async"></button><figcaption data-key="galleryChristmas">Holiday lights</figcaption></figure>
+        <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/car.jpg" alt="Keily and Nathan smiling together in a car" loading="lazy" decoding="async"></button><figcaption data-key="galleryCar">Everyday moments</figcaption></figure>
+        <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/birthday.jpg" alt="Keily and Nathan making playful faces in a photo booth" loading="lazy" decoding="async"></button><figcaption data-key="galleryBirthday">A little silliness</figcaption></figure>
+        <figure aria-hidden="true" class="story-landscape"><button type="button" class="polaroid-photo"><img src="images/club.jpg" alt="Keily and Nathan together on a night out" loading="lazy" decoding="async"></button><figcaption data-key="galleryClub">Nights out together</figcaption></figure>
+        <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/comedy.jpg" alt="Nathan outside a comedy club" loading="lazy" decoding="async"></button><figcaption data-key="galleryComedy">A night of laughter</figcaption></figure>
+        <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/ed_sheeran.jpg" alt="Keily and Nathan at a concert" loading="lazy" decoding="async"></button><figcaption data-key="galleryConcert">Music and memories</figcaption></figure>
+        <figure aria-hidden="true" class="story-landscape"><button type="button" class="polaroid-photo"><img src="images/enchant.jpg" alt="Keily and Nathan smiling beside festive lights" loading="lazy" decoding="async"></button><figcaption data-key="galleryEnchant">Under the lights</figcaption></figure>
+        <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/grandma_birthday.png" alt="Keily and Nathan dancing together at a family celebration" loading="lazy" decoding="async"></button><figcaption data-key="galleryGrandma">Family celebrations</figcaption></figure>
+        <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/hurricane.jpg" alt="Keily and Nathan enjoying a sunny day together" loading="lazy" decoding="async"></button><figcaption data-key="galleryHurricane">Sunny days together</figcaption></figure>
+        <figure aria-hidden="true" class="story-landscape"><button type="button" class="polaroid-photo"><img src="images/kanye.jpg" alt="A selfie of Keily and Nathan together" loading="lazy" decoding="async"></button><figcaption data-key="galleryKanye">Just us</figcaption></figure>
+        <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/kathy_birthday.jpg" alt="Keily and Nathan dressed up at a celebration" loading="lazy" decoding="async"></button><figcaption data-key="galleryKathy">More reasons to celebrate</figcaption></figure>
+        <figure aria-hidden="true" class="story-landscape"><button type="button" class="polaroid-photo"><img src="images/lake.jpg" alt="Keily and Nathan with family on a boat" loading="lazy" decoding="async"></button><figcaption data-key="galleryLake">Days with family</figcaption></figure>
+        <figure aria-hidden="true" class="story-landscape"><button type="button" class="polaroid-photo"><img src="images/mom_university.jpg" alt="Keily and Nathan with Keily’s mother at a celebration" loading="lazy" decoding="async"></button><figcaption data-key="galleryMom">Together with family</figcaption></figure>
+        <figure aria-hidden="true" class="story-landscape"><button type="button" class="polaroid-photo"><img src="images/neighborhood.jpg" alt="Nathan in front of a brightly lit concert venue" loading="lazy" decoding="async"></button><figcaption data-key="galleryNeighborhood">A night to remember</figcaption></figure>
+        <figure aria-hidden="true"><button type="button" class="polaroid-photo"><img src="images/escape_room.jpg" alt="Keily and Nathan together after an escape room adventure" loading="lazy" decoding="async"></button><figcaption data-key="galleryEscapeRoom">Escape room dates</figcaption></figure>
+        <figure aria-hidden="true" class="story-landscape" style="--photo-position: 55% center"><button type="button" class="polaroid-photo"><img src="images/snowboarding.jpg" alt="Keily and Nathan smiling together on the snowy slopes" loading="lazy" decoding="async"></button><figcaption data-key="gallerySnowboarding">Snowboarding vibes ✨️</figcaption></figure>
         </div>
+        <p class="album-hint" data-key="albumHint">Swipe through our memories · Tap a photo to enlarge</p>
         <div class="slideshow-controls">
           <button type="button" id="slidePrevious" aria-label="Previous photo">‹</button>
           <span class="slideshow-count" id="slideCount" aria-live="off">1 / 18</span>
@@ -501,6 +518,15 @@
     <p data-key="familyBrand">LEE + VALDEZ</p>
     <p>감사합니다 · Thank you · Gracias</p>
   </footer>
+  <dialog class="photo-lightbox" id="photoLightbox" aria-label="Full photo">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button>
+    <img id="lightboxImage" alt="">
+    <p id="lightboxCaption"></p>
+    <div class="lightbox-controls">
+      <button type="button" id="lightboxPrevious" aria-label="Previous photo">‹</button>
+      <button type="button" id="lightboxNext" aria-label="Next photo">›</button>
+    </div>
+  </dialog>
   <script>
     const translations = {
       en: { coverTop: "You're invited", tapLabel: 'Tap to open your invitation', eyebrow: 'A celebration of love and family', invite: 'Together with our families, we look forward to celebrating with you.', storyTitle: 'Our Story', storyText: 'Our story is coming soon.', detailsTitle: 'Wedding Details', detailsText: 'Date, venue, and schedule details are coming soon.', rsvpTitle: 'RSVP', rsvpText: 'Please use your personal invitation link to RSVP.', attendLabel: 'Will you attend?', chooseAnswer: 'Choose an answer', yesAnswer: 'Joyfully accepts', noAnswer: 'Regretfully declines', countLabel: 'Number attending', namesLabel: 'Names of everyone attending', nameItemLabel: 'Guest {number} name', dietLabel: 'Dietary needs (optional)', messageLabel: 'Message for us (optional)', sendLabel: 'Send RSVP', loading: 'Loading your invitation…', saving: 'Saving your response…', saved: 'Thank you! Your RSVP has been saved. You can return to this link to change it.', unavailable: 'RSVP is temporarily unavailable. Please try again later.', missing: 'We could not find this invitation. Please check your personal link.', greeting: 'Welcome, {name}. Your invitation is for up to {count} guests.' },
@@ -558,9 +584,12 @@
     Object.assign(translations.ko, {
       galleryBirthday: '장난스러운 순간', galleryClub: '함께한 밤 외출', galleryComedy: '웃음 가득한 밤', galleryConcert: '음악과 추억', galleryEnchant: '불빛 아래에서', galleryGrandma: '가족의 기쁜 날', galleryHurricane: '함께한 화창한 날', galleryKanye: '우리 둘만의 순간', galleryKathy: '또 하나의 축하할 날', galleryLake: '가족과 함께한 날', galleryMom: '가족과 함께', galleryNeighborhood: '기억에 남을 밤'
     });
-    Object.assign(translations.en, { galleryEscapeRoom: 'Escape room memories together', gallerySnowboarding: 'Snowboarding vibes ✨️' });
-    Object.assign(translations.es, { galleryEscapeRoom: 'Recuerdos juntos en el escape room', gallerySnowboarding: 'Disfrutando del snowboard ✨️' });
-    Object.assign(translations.ko, { galleryEscapeRoom: '함께한 방탈출의 추억', gallerySnowboarding: '신나는 스노보드 ✨️' });
+    Object.assign(translations.en, { albumHint: 'Swipe through our memories · Tap a photo to enlarge', photoOpen: 'View full photo', photoFull: 'Full photo', photoClose: 'Close photo' });
+    Object.assign(translations.es, { albumHint: 'Desliza para ver nuestros recuerdos · Toca una foto para ampliarla', photoOpen: 'Ver foto completa', photoFull: 'Foto completa', photoClose: 'Cerrar foto' });
+    Object.assign(translations.ko, { albumHint: '옆으로 넘겨 추억을 보세요 · 사진을 누르면 크게 볼 수 있어요', photoOpen: '사진 전체 보기', photoFull: '전체 사진', photoClose: '사진 닫기' });
+    Object.assign(translations.en, { galleryEscapeRoom: 'Escape room dates', gallerySnowboarding: 'Snowboarding vibes ✨️' });
+    Object.assign(translations.es, { galleryEscapeRoom: 'Citas de escape room', gallerySnowboarding: 'Disfrutando del snowboard ✨️' });
+    Object.assign(translations.ko, { galleryEscapeRoom: '방탈출 데이트', gallerySnowboarding: '신나는 스노보드 ✨️' });
     Object.assign(translations.en, { storySongIntro: 'The song that played when Nathan proposed', musicPlayHint: 'Tap to play · Hermoso Cariño', musicPauseHint: 'Tap to pause · Hermoso Cariño', musicPlayLabel: 'Play Hermoso Cariño', musicPauseLabel: 'Pause Hermoso Cariño', calendarMonth: 'June 2027', calendarLabel: 'June 2027 calendar; wedding on Friday, June 4', calMon: 'M', calTue: 'T', calWed: 'W', calThu: 'T', calFri: 'F', calSat: 'S', calSun: 'S', timelinePending: 'Time to be announced', timelineTwo: 'Reception', timelineThreeText: 'Celebrate with us on the dance floor' });
     Object.assign(translations.es, { storySongIntro: 'La canción que sonó cuando Nathan le pidió matrimonio a Keily', musicPlayHint: 'Toca para escuchar · Hermoso Cariño', musicPauseHint: 'Toca para pausar · Hermoso Cariño', musicPlayLabel: 'Reproducir Hermoso Cariño', musicPauseLabel: 'Pausar Hermoso Cariño', calendarMonth: 'Junio 2027', calendarLabel: 'Calendario de junio de 2027; boda el viernes 4 de junio', calMon: 'L', calTue: 'M', calWed: 'M', calThu: 'J', calFri: 'V', calSat: 'S', calSun: 'D', timelinePending: 'Horario por confirmar', timelineTwo: 'Recepción', timelineThreeText: 'Celebren con nosotros en la pista de baile' });
     Object.assign(translations.ko, { storySongIntro: '남훈이 케일리에게 청혼했을 때 흘러나온 노래', musicPlayHint: '눌러서 재생 · Hermoso Cariño', musicPauseHint: '눌러서 일시정지 · Hermoso Cariño', musicPlayLabel: 'Hermoso Cariño 재생', musicPauseLabel: 'Hermoso Cariño 일시정지', calendarMonth: '2027년 6월', calendarLabel: '2027년 6월 달력, 결혼식은 6월 4일 금요일', calMon: '월', calTue: '화', calWed: '수', calThu: '목', calFri: '금', calSat: '토', calSun: '일', timelinePending: '시간 추후 안내', timelineTwo: '피로연', timelineThreeText: '댄스 플로어에서 함께 축하해 주세요' });
@@ -740,6 +769,8 @@
     const slideViewport = slideshow.querySelector('.slideshow-stage');
     const slides = [...slideViewport.querySelectorAll('figure')];
     const slidePauseButton = document.getElementById('slidePause');
+    const photoLightbox = document.getElementById('photoLightbox');
+    let lightboxOpener = null;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let slideIndex = 0;
     let slideVisible = false;
@@ -753,6 +784,13 @@
       slideshow.setAttribute('aria-label', words.slideRegion);
       slideViewport.setAttribute('aria-label', words.slideRegion);
       slideViewport.setAttribute('aria-live', slidePaused ? 'polite' : 'off');
+      slides.forEach(slide => slide.querySelector('button').setAttribute('aria-label',
+        words.photoOpen + ': ' + slide.querySelector('figcaption').textContent));
+      photoLightbox.setAttribute('aria-label', words.photoFull);
+      document.getElementById('lightboxClose').setAttribute('aria-label', words.photoClose);
+      document.getElementById('lightboxPrevious').setAttribute('aria-label', words.slidePrevious);
+      document.getElementById('lightboxNext').setAttribute('aria-label', words.slideNext);
+      if (photoLightbox.open) updateLightboxPhoto();
       document.getElementById('slideCount').textContent = `${slideIndex + 1} / ${slides.length}`;
       document.getElementById('slidePrevious').setAttribute('aria-label', words.slidePrevious);
       document.getElementById('slideNext').setAttribute('aria-label', words.slideNext);
@@ -763,7 +801,7 @@
       slides.forEach((slide, position) => {
         const active = position === slideIndex;
         slide.classList.toggle('is-active', active);
-        slide.setAttribute('aria-hidden', String(!active));
+        slide.removeAttribute('aria-hidden');
       });
       slides[slideIndex].querySelector('img').loading = 'eager';
       slides[(slideIndex + 1) % slides.length].querySelector('img').loading = 'eager';
@@ -772,18 +810,53 @@
     function showSlide(index, animate = true) {
       const wraps = index < 0 || index >= slides.length;
       slideIndex = (index + slides.length) % slides.length;
-      slideViewport.scrollTo({ left: slideIndex * slideViewport.clientWidth,
+      const card = slides[slideIndex];
+      const target = card.offsetLeft - (slideViewport.clientWidth - card.offsetWidth) / 2;
+      slideViewport.scrollTo({ left: target,
         behavior: animate && !wraps && !reducedMotion.matches ? 'smooth' : 'instant' });
       syncSlideState();
     }
+    function updateLightboxPhoto() {
+      const image = slides[slideIndex].querySelector('img');
+      const full = document.getElementById('lightboxImage');
+      full.src = image.currentSrc || image.src;
+      full.alt = image.alt;
+      document.getElementById('lightboxCaption').textContent = slides[slideIndex].querySelector('figcaption').textContent;
+    }
+    slides.forEach((slide, index) => slide.querySelector('button').addEventListener('click', event => {
+      lightboxOpener = event.currentTarget;
+      showSlide(index);
+      updateLightboxPhoto();
+      photoLightbox.showModal();
+      refreshSlideshow();
+    }));
+    document.getElementById('lightboxClose').addEventListener('click', () => photoLightbox.close());
+    document.getElementById('lightboxPrevious').addEventListener('click', () => showSlide(slideIndex - 1));
+    document.getElementById('lightboxNext').addEventListener('click', () => showSlide(slideIndex + 1));
+    photoLightbox.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showSlide(slideIndex + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    photoLightbox.addEventListener('click', event => { if (event.target === photoLightbox) {
+      const bounds = photoLightbox.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) photoLightbox.close();
+    } });
+    photoLightbox.addEventListener('close', () => {
+      if (lightboxOpener) lightboxOpener.focus({ preventScroll: true });
+      refreshSlideshow();
+    });
     // Native horizontal scrolling supports swipes and trackpads.
     slideViewport.addEventListener('scroll', () => {
       if (slideTimer) window.clearInterval(slideTimer);
       slideTimer = null;
       window.clearTimeout(slideScrollTimer);
       slideScrollTimer = window.setTimeout(() => {
-        slideIndex = Math.max(0, Math.min(slides.length - 1,
-          Math.round(slideViewport.scrollLeft / (slideViewport.clientWidth || 1))));
+        const center = slideViewport.scrollLeft + slideViewport.clientWidth / 2;
+        slideIndex = slides.reduce((nearest, card, i) =>
+          Math.abs(card.offsetLeft + card.offsetWidth / 2 - center) <
+          Math.abs(slides[nearest].offsetLeft + slides[nearest].offsetWidth / 2 - center) ? i : nearest, 0);
         syncSlideState();
         refreshSlideshow();
       }, 160);
@@ -802,7 +875,7 @@
     function refreshSlideshow() {
       if (slideTimer) window.clearInterval(slideTimer);
       slideTimer = null;
-      if (slideVisible && !document.hidden && !slidePaused && !slideHovered && !slideFocused && !document.body.classList.contains('invitation-closed')) {
+      if (slideVisible && !document.hidden && !slidePaused && !slideHovered && !slideFocused && !photoLightbox.open && !document.body.classList.contains('invitation-closed')) {
         slideTimer = window.setInterval(() => showSlide(slideIndex + 1), 4800);
       }
     }
